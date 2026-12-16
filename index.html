@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El jardín de Margarita</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="personaliza.js"></script>
+  <script defer src="dibujos.js"></script>
+  <script defer src="juegos.js"></script>
+  <script defer src="recuerdos.js"></script>
+  <script defer src="album.js"></script>
+</head>
+<body>
+  <header>
+    <div class="ancho barra">
+      <div class="marca"><span id="logo"></span>El jardín de Margarita</div>
+      <nav>
+        <button id="vales"><svg viewBox="0 0 24 24"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4Z M15 6v2m0 3v2m0 3v2"/></svg>Mis vales <span id="total">0</span></button>
+        <button id="sonido" aria-label="Música" aria-pressed="false" title="Música de fondo"><svg viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg></button>
+      </nav>
+    </div>
+  </header>
+  <main class="ancho">
+    <aside id="modo" hidden>Vista de prueba · El progreso se guarda por separado. <a href="index.html">Salir</a></aside>
+    <section class="portada">
+      <div class="texto">
+        <div class="etiqueta">♥ &nbsp; <span id="para"></span></div>
+        <h1><span id="titulo"></span> <em>contigo</em></h1>
+        <p id="intro"></p>
+        <div id="fechas"></div>
+        <div id="reencuentro" aria-live="polite"></div>
+        <div class="accesos">
+          <button id="jardin">Mi jardín</button>
+          <button id="viajes">Nuestros viajes</button>
+          <button id="aventura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 6h10q3 0 4 5l1 6q0 4-4 1l-3-3H9l-3 3q-4 3-4-1l1-6q1-5 4-5Z"/><path d="M6 11h4m-2-2v4m7-1h.2m2-2h.2"/></svg>Nuestra aventura</button>
+        </div>
+      </div>
+      <div id="pareja"></div>
+    </section>
+    <section>
+      <div class="resumen">
+        <h2>Tu calendario <span>♡</span></h2>
+        <div class="avance"><span id="cuenta"></span><progress id="progreso" value="0" max="19"></progress></div>
+      </div>
+      <div id="calendario"></div>
+      <button id="final" hidden>♥ Ver nuestra historia completa</button>
+    </section>
+    <footer id="firma"></footer>
+  </main>
+  <dialog aria-labelledby="encabezado">
+    <button id="cerrar" aria-label="Cerrar">×</button>
+    <div id="contenido"></div>
+  </dialog>
+</body>
+</html>

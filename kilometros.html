@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kilómetros para encontrarte · Margarita</title>
+<style>
+@font-face{font-family:Nunito;src:url(fuentes/nunito.ttf)}
+@font-face{font-family:Lora;src:url(fuentes/lora.ttf)}
+*{box-sizing:border-box}
+body{margin:0;color:#482543;background:radial-gradient(#eebfbf77 1px,transparent 1.5px) 0 0/18px 18px,linear-gradient(#fff9ee,#ffe1df);min-height:100dvh;font:700 16px Nunito,system-ui,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{width:min(94%,980px,138vh);margin:auto;padding:clamp(12px,3vh,36px) 0;text-align:center}
+header,nav,footer,.keys,.stats{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{text-align:left;margin:0 2px 16px}
+small{color:#a33462;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:900}
+h1{font:700 clamp(22px,4vw,42px)/1.14 Lora,Georgia,serif;margin:4px 0 0;letter-spacing:-.045em}
+h1 i{color:#b13560}
+button{border:2px solid #492541;color:inherit;border-radius:12px;box-shadow:0 4px #492541;background:#fff4dd;font:900 16px Nunito,system-ui;cursor:pointer;padding:9px 14px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button:enabled:is(:active,.down){transform:translateY(3px);box-shadow:0 1px #492541}
+button:focus-visible{outline:3px solid #238087;outline-offset:4px}
+button[aria-pressed=true],.pink{background:#ff94a8}
+nav button{font-size:20px;min-width:44px;padding:6px}
+section{overflow:hidden;border:4px solid #472440;border-radius:20px;background:#472440;box-shadow:0 6px #301d3b,0 16px 26px #8d39502e;color:#fff6e3}
+.stats{padding:8px 14px;font-size:14px;letter-spacing:.4px}
+#place{color:#ffd799}
+canvas{display:block;width:100%;image-rendering:pixelated;touch-action:none}
+footer{margin:20px 2px 0;user-select:none}
+.keys button{font-size:21px;min-width:58px}
+#jump{min-width:116px;font-size:17px;padding:12px}
+#hint{font-size:15px;margin:0}
+#help{font-size:13px;margin:14px 0 0;color:#76415b}
+dialog{max-width:min(90%,400px);border:3px solid #492541;background:#fff6e7;color:#492541;border-radius:20px;padding:26px;text-align:center}
+dialog::backdrop{background:#32173199}
+dialog h2{font:700 25px Lora,serif;margin:8px 0}
+dialog p{line-height:1.55}
+[hidden]{display:none!important}
+@media(max-width:650px){
+main{width:96%}header{margin:0 4px 12px}h1 i{display:block}small{letter-spacing:1px;font-size:10px}
+.stats{font-size:12px;padding:7px 9px}section{border-width:3px;border-radius:13px}
+footer{flex-wrap:wrap;gap:14px;margin:18px 6px 0}#hint{order:3;width:100%}#help{margin:6px 10px}nav{gap:6px}
+}
+body.enMapa main{width:min(95%,930px)}
+.enMapa header{position:static}
+.enMapa header div{display:block}
+.enMapa .stats{padding:9px 12px}
+.enMapa :is(footer,#help,nav),body:not(.enMapa) :is(#volver,#ruta,#infoMapa){display:none}
+#volver{color:#903450;font-size:14px;white-space:nowrap}
+#escena{position:relative}
+.enMapa canvas{touch-action:pan-y}
+#ruta{position:absolute;inset:0}
+.parada{position:absolute;touch-action:manipulation;width:29%;padding:6px 2px;font-size:clamp(13px,1.8vw,17px);line-height:1.2;color:#482543}
+.parada span{display:block;font-size:.81em;margin-top:3px}
+.parada:disabled{background:#e9dfe9;color:#664963;cursor:default}
+.parada.hecha{background:#bde4bf}
+#infoMapa{margin:22px auto 10px}
+#reloj, #espera{font-variant-numeric:tabular-nums;color:#992d53;display:block;margin:7px auto}
+#irMapa{margin:14px auto 0;display:block}
+dialog p{white-space:pre-line}
+@media(max-width:650px){.parada{width:43%}.enMapa header{padding:0 4px}header small span{display:none}}
+dialog{max-height:calc(94dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));overscroll-behavior:contain}
+dialog button{margin:5px 0}
+.tactil{display:none}
+@media(pointer:coarse),(max-width:760px){
+  .tactil{display:inline}.teclado{display:none}
+  nav button,.parada,#volver{min-height:44px}
+  #volver{display:flex;align-items:center}
+  .keys button,#jump{height:60px;min-width:clamp(56px,17vw,76px);font-size:22px}
+  #jump{min-width:clamp(112px,32vw,150px);font-size:18px}
+  footer{flex-wrap:wrap;gap:14px;touch-action:none}
+  #hint{order:3;width:100%;min-height:2.8em;line-height:1.4}
+  #help{margin-top:4px;padding:0 12px}
+  body:not(.enMapa) main{width:min(96%,82dvh)}
+  body:not(.enMapa) header{gap:4px}
+  body:not(.enMapa) section{touch-action:none}
+}
+@media(max-height:660px) and (orientation:portrait){
+  body:not(.enMapa) main{padding:8px 0}
+  body:not(.enMapa) header small{display:none}
+  body:not(.enMapa) h1{font-size:20px}
+  #help{font-size:12px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  body:not(.enMapa) main{
+    --alto:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    position:relative;width:100%;padding:0 8px;
+  }
+  body:not(.enMapa) header{position:absolute;right:9px;top:1px;z-index:1;margin:0}
+  body:not(.enMapa) header div,#help{display:none}
+  body:not(.enMapa) section{border:0;box-shadow:none;background:#472440;border-radius:14px}
+  body:not(.enMapa) canvas{width:auto;max-width:100%;height:calc(var(--alto) - 118px);margin:auto}
+  body:not(.enMapa) .stats{height:50px;padding:0 118px 0 12px;font-size:13px}
+  footer{flex-wrap:nowrap;margin:6px 0 0;gap:8px}
+  #hint{order:0;min-height:0;font-size:12px;width:auto;line-height:1.2}
+  .keys button,#jump{height:52px;min-width:56px;padding:6px 12px}
+  #jump{min-width:100px}
+  @media(max-width:580px){#hint{font-size:11px}.keys{gap:5px}#jump{min-width:80px}}
+}
+</style>
+<main>
+  <header>
+    <div><small>♥ &nbsp; Para Margarita<span> · De Arequipa a Lima</span></small><h1>Kilómetros <i>para encontrarte</i></h1></div>
+    <a id="volver" href="index.html">← Calendario</a>
+    <nav>
+      <button id="music" aria-pressed="false" aria-label="Música" title="Música">♫</button>
+      <button id="pause" aria-label="Pausa y opciones" title="Pausa y opciones">Ⅱ</button>
+    </nav>
+  </header>
+  <section>
+    <div class="stats"><span id="place"></span><span id="count"></span></div>
+    <div id="escena">
+      <canvas width="480" height="270" aria-label="Aventura de plataformas. Guía a Margarita hacia la derecha para llegar a Barranco."></canvas>
+      <div id="ruta" aria-label="Mapa de la aventura"></div>
+    </div>
+  </section>
+  <div id="infoMapa"><span id="guia"></span><strong id="reloj"></strong></div>
+  <footer>
+    <div class="keys"><button id="left" aria-label="Izquierda">◀</button><button id="right" aria-label="Derecha">▶</button></div>
+    <p id="hint" role="status"></p>
+    <button class="pink" id="jump">Saltar ↑</button>
+  </footer>
+  <p id="help"><span class="teclado">Mantén pulsada una flecha para caminar. Salta con ↑ o con la barra espaciadora.</span><span class="tactil">Mantén pulsada una flecha con un dedo y toca «Saltar» con el otro.</span></p>
+</main>
+<dialog><small>Arequipa ♥ Lima</small><h2></h2><p></p><strong id="espera"></strong><button id="resume" class="pink">Continuar</button> <button id="restart">Reiniciar</button><button id="irMapa">Volver al mapa</button></dialog>
+<script src="kilometros.js"></script>
+</html>
