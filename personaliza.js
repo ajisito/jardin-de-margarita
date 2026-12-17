@@ -2,6 +2,20 @@
 // Las fotos son copias de Escritorio/fotos margarita. Están junto al código, en fotos/.
 // Para cambiar una, copia otro archivo a fotos/ y cambia su nombre aquí, incluida la extensión.
 // Ejemplo: foto: "mi-foto.jpg",   Usa comillas invertidas para cartas de varias líneas.
+// Pantalla de entrada. Cada frase de "parrafos" se muestra por separado.
+const bienvenidaJardin = {
+  foto: "arequipa (2).jpeg",
+  saludo: "Bienvenida a tu jardín,",
+  nombre: "Margarita",
+  frase: "19 días, dos jóvenes y una historia que volvería a vivir contigo.",
+  parrafos: [
+    "Amor he preparado un calendario para ti, para que cada día que nos queda por esperar puedas recordar un poquito de todo lo que hemos vivido juntos.",
+    "Cada día encontrarás una sorpresa diferente, un recuerdo nuestro y un pequeño motivo más para sonreír.",
+    "Espero que disfrutes cada detallito tanto como yo disfruté preparándolo para ti."
+  ],
+  firma: "Con mucho amor, Ajicito. ♡"
+};
+
 const regalo = {
   desde: "2026-08-04", // Día en que le pediste que fuera tu enamorada.
   despedida: "2026-10-24",

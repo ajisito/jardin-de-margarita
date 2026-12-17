@@ -1,0 +1,66 @@
+#releer {color:#8d2948; text-decoration:underline; text-underline-offset:4px; min-height:42px; font-weight:800; font-size:14px}
+#bienvenida {
+  position:fixed; inset:0; margin:0; padding:clamp(14px,4vw,64px);
+  width:100%; max-width:none; height:100%; max-height:none;
+  border:0; border-radius:0; overflow:auto; overscroll-behavior:contain;
+  background:radial-gradient(ellipse at 65% 26%,#fff6ee,transparent 68%),linear-gradient(120deg,#ffdae2,#f4bccb);
+}
+#bienvenida[open] {display:flex}
+#bienvenida::backdrop {background:transparent; backdrop-filter:none}
+.cartaEntrada {
+  position:relative; margin:auto; flex:none; width:min(100%,1000px);
+  display:grid; grid-template-columns:40% 1fr; gap:7%; align-items:center;
+  padding:clamp(38px,4vw,65px) clamp(36px,5vw,80px);
+  border-radius:24px; background:#fffbf5;
+  outline:1px solid #edc8c2; outline-offset:-12px;
+  box-shadow:0 20px 65px #80304822,0 2px 4px #8030480d;
+}
+.cartaEntrada figure {
+  position:relative; transform:rotate(-5deg); margin:0;
+  background:white; padding:12px; box-shadow:0 9px 28px #6633242b;
+}
+.cartaEntrada figure::before {
+  content:""; position:absolute; width:39%; height:10%; top:-4%; left:30%;
+  transform:rotate(9deg); background:repeating-linear-gradient(90deg,#ffffff40 0 2px,transparent 2px 10px),#efb8b4cc;
+}
+.cartaEntrada img {display:block; width:100%; aspect-ratio:1.08; object-fit:cover; object-position:66% center}
+.cartaEntrada figcaption {padding:14px 0 5px; font:italic 20px Lora,serif}
+.cartaEntrada figcaption span {color:var(--rosa); padding:0 4px}
+.girasol {position:absolute; width:42%; left:-16%; bottom:-18%; transform:rotate(-14deg); transform-origin:65% 95%; filter:drop-shadow(0 4px 2px #75331320)}
+#saludo {font:600 clamp(26px,2.7vw,38px)/1.14 Lora,serif; letter-spacing:-.04em}
+#saludo:focus {outline:none}
+#saludo span {color:var(--tinta); transform:none}
+#saludo i {display:block; color:var(--rosa); font-size:1.55em}
+.dedicatoria p {margin:13px 0; text-wrap:pretty}
+.dedicatoria .frase {font:italic 19px/1.45 Lora,serif; color:#923c53; text-wrap:balance}
+.firmaEntrada {font:italic 17px/1.5 Lora,serif; color:#9d3551}
+#entrar {display:inline-flex; align-items:center; justify-content:center; gap:10px; border-radius:32px; padding:10px 29px; min-height:50px; margin-top:5px; color:white; font-weight:900; background:var(--rosa); box-shadow:0 5px 12px #ad34572b}
+#entrar span {font-size:20px}
+#entrar:hover {background:#982344}
+.petalos {position:fixed; inset:0; pointer-events:none; overflow:hidden}
+.petalos span {position:absolute; top:-40px; width:15px; height:23px; background:linear-gradient(45deg,#d6567a88,#fff4ee); border-radius:90% 5% 80% 25%}
+.petalos span:nth-child(odd) {width:11px; height:16px; opacity:.7}
+@media(max-width:800px){
+  #bienvenida {padding:14px}
+  .cartaEntrada {max-width:530px; grid-template-columns:1fr; gap:26px; padding:34px 25px 25px; outline-offset:-8px}
+  .cartaEntrada figure {width:min(62%,205px); justify-self:center; padding:6px; transform:rotate(-4deg)}
+  .cartaEntrada img {aspect-ratio:1.55; object-position:center 56%}
+  .cartaEntrada figcaption {font-size:14px; padding:6px 0 1px}
+  .dedicatoria p {margin:10px 0; line-height:1.4}
+  .dedicatoria .frase {font-size:17px}
+  #entrar {width:100%; max-width:300px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .petalos span {animation:caerPetalo linear infinite}
+  @keyframes caerPetalo {to {transform:translate(4vw,115vh) rotate(480deg)}}
+  .girasol {animation:brotar 1.3s ease-out both}
+  @keyframes brotar {from {transform:rotate(-24deg) scale(.02)}}
+  .dedicatoria > *,#palabras p {animation:aparecerCarta .55s ease-out both}
+  .dedicatoria .frase {animation-delay:.2s}
+  #palabras p:nth-child(1) {animation-delay:.4s}
+  #palabras p:nth-child(2) {animation-delay:.6s}
+  #palabras p:nth-child(3) {animation-delay:.8s}
+  .dedicatoria .firmaEntrada {animation-delay:1s}
+  @keyframes aparecerCarta {from {opacity:0; transform:translateY(8px)}}
+  #bienvenida.saliendo {transition:opacity .35s; opacity:0; pointer-events:none}
+}

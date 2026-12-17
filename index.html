@@ -6,11 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>El jardín de Margarita</title>
   <link rel="stylesheet" href="estilo.css">
-  <script defer src="personaliza.js"></script>
+  <link rel="stylesheet" href="bienvenida.css">
+  <script defer src="personaliza.js?v=bienvenida1"></script>
   <script defer src="dibujos.js"></script>
   <script defer src="juegos.js"></script>
   <script defer src="recuerdos.js"></script>
   <script defer src="album.js"></script>
+  <script defer src="bienvenida.js"></script>
 </head>
 <body>
   <header>
@@ -36,6 +38,7 @@
           <button id="viajes">Nuestros viajes</button>
           <button id="aventura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 6h10q3 0 4 5l1 6q0 4-4 1l-3-3H9l-3 3q-4 3-4-1l1-6q1-5 4-5Z"/><path d="M6 11h4m-2-2v4m7-1h.2m2-2h.2"/></svg>Nuestra aventura</button>
         </div>
+        <button id="releer" aria-haspopup="dialog">Leer la bienvenida</button>
       </div>
       <div id="pareja"></div>
     </section>
@@ -52,6 +55,34 @@
   <dialog aria-labelledby="encabezado">
     <button id="cerrar" aria-label="Cerrar">×</button>
     <div id="contenido"></div>
+  </dialog>
+  <dialog id="bienvenida" aria-labelledby="saludo">
+    <div class="petalos" aria-hidden="true"></div>
+    <article class="cartaEntrada">
+      <figure>
+        <img alt="Los dos juntos en Arequipa">
+        <figcaption>Lima <span>♡</span> Arequipa</figcaption>
+        <svg class="girasol" viewBox="0 0 160 220" aria-hidden="true">
+          <path d="M110 213 Q51 155 82 76" fill="none" stroke="#507658" stroke-width="6" stroke-linecap="round"/>
+          <path d="M78 172 Q19 180 9 123 Q62 119 78 172" fill="#739267"/>
+          <path d="M75 149 Q88 107 141 111 Q123 159 75 149" fill="#92ad73"/>
+          <path d="M21 132 Q47 143 76 171 M77 148 Q98 136 127 118" fill="none" stroke="#455f46" stroke-width="2"/>
+          <g class="florEntrada" transform="translate(83 76)">
+            <g id="corola"></g>
+            <circle r="30" fill="#71391e" stroke="#b86120" stroke-width="4"/>
+            <circle r="24" fill="#522c21" stroke="#d98b36" stroke-dasharray="2 4" stroke-width="4"/>
+            <circle r="18" fill="none" stroke="#ad632c" stroke-dasharray="2 3" stroke-width="4"/>
+          </g>
+        </svg>
+      </figure>
+      <div class="dedicatoria">
+        <h2 id="saludo" tabindex="-1" autofocus><span></span> <i></i></h2>
+        <p class="frase"></p>
+        <div id="palabras"></div>
+        <p class="firmaEntrada"></p>
+        <button id="entrar"><span aria-hidden="true">✉</span> Entrar a mi jardín</button>
+      </div>
+    </article>
   </dialog>
 </body>
 </html>
